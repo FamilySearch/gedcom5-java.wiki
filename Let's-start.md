@@ -1,27 +1,27 @@
 ## ModelParser
-Open a GEDCOM file:
+Opens a GEDCOM file.
 
-	File f = new File("myFamily.ged");	
-	ModelParser mp = new ModelParser();
-	Gedcom gc = mp.parseGedcom(f);
-List all persons name:
+	ModelParser modelParser = new ModelParser();
+	File gedcomFile = new File("myFamily.ged");
+	Gedcom gedcom = modelParser.parseGedcom(gedcomFile);
 
-	List<Person> all = gc.getPeople();
-	for( Person one : all ) {
-	    System.out.println( one.getNames().get(0).getDisplayValue() );
+Lists all persons by name.
+
+	for (Person person : gedcom.getPeople()) {
+	    System.out.println(person.getNames().get(0).getDisplayValue());
 	}
-Get one person by id and list all events:
 
-	gc.createIndexes();
-	Person p = gc.getPerson("I1");
-	List<EventFact> eList = p.getEventsFacts();
-	for( EventFact e : eList ) {
-	  System.out.println( e.getDisplayType() +": "+ e.getValue() +" "+ e.getDate() +" "+ e.getPlace() );
+Gets one person by ID and lists all their events.
+
+	gedcom.createIndexes();
+	Person person = gedcom.getPerson("I1");
+	for (EventFact event : person.getEventsFacts()) {
+	    System.out.println(event.getDisplayType() + " " + event.getValue() + " " + event.getDate() + " " + event.getPlace());
 	}
 
 ---
 ## TreeParser
-Captures and displays everything of a GEDCOM file:
+Captures and displays everything of a GEDCOM file.
 
 	TreeParser treeParser = new TreeParser();
 	File gedcomFile = new File("myFamily.ged");
