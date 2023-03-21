@@ -1,5 +1,5 @@
 ## ModelParser
-Open a Gedcom file:
+Open a GEDCOM file:
 
 	File f = new File("myFamily.ged");	
 	ModelParser mp = new ModelParser();
@@ -21,24 +21,31 @@ Get one person by id and list all events:
 
 ---
 ## TreeParser
-Capture and display everything within a Gedcom file:
+Captures and displays everything of a GEDCOM file:
 
-	File f = new File("myFamily.ged");
-	TreeParser tp = new TreeParser();
-	List<GedcomTag> gtList = tp.parseGedcom(f);
-	for( GedcomTag gt : gtList )
-	  display(gt);	
-Calling this recursive function:
+	TreeParser treeParser = new TreeParser();
+	File gedcomFile = new File("myFamily.ged");
+	List<GedcomTag> gedcomTags = treeParser.parseGedcom(gedcomFile);
+	for (GedcomTag tag : gedcomTags) {
+	    printAll(0, tag);
+	}
 
-	static void display( GedcomTag gt ) {
-	  System.out.print( gt.getTag() + ": " );
-	  if( gt.getValue() != null )
-	    System.out.println( gt.getValue() );
-	  else if( gt.getId() != null )
-	    System.out.println( gt.getId() );
-	  else if( gt.getRef() != null )
-	    System.out.println( gt.getRef() );
-	  List<GedcomTag> gtList2 = gt.getChildren();
-	  for( GedcomTag gt2 : gtList2 )
-	    display( gt2 );
+by calling this recursive function:
+
+	void printAll(int level, GedcomTag tag) {
+	    String str = level++ + " ";
+	    if (tag.getId() != null) {
+	        str += "@" + tag.getId() + "@ " + tag.getTag();
+	    } else {
+	        str += tag.getTag();
+	        if (tag.getValue() != null) {
+	            str += " " + tag.getValue();
+	        } else if (tag.getRef() != null) {
+	            str += " @" + tag.getRef() + "@";
+	        }
+	    }
+	    System.out.println(str);
+	    for (GedcomTag tag2 : tag.getChildren()) {
+	        printAll(level, tag2);
+	    }
 	}
